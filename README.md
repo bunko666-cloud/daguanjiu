@@ -1,5 +1,7 @@
 # 大冠鷲 (daguanjiu) v0.1.0
 
+<p align="center"><img src="docs/logo.png" width="180" alt="daguanjiu logo" /></p>
+
 Crested Serpent Eagle (`daguanjiu`, SQL prefix `dgj_`) is the 21st extension in the Taiwan Wildlife PostgreSQL 19 pure-Rust family. It provides an enterprise identity trust chain, signed Certificate Revocation Lists (CRL), anti-impersonation signed directives, M-of-N multi-signature fraud-prevention approvals, and a BLAKE3 audit hash chain, packaged as a PostgreSQL 19 extension (`daguanjiu.so`), a standalone CLI, and an interactive `ratatui` TUI dashboard.
 
 Every certificate, CRL, directive, and multi-sig approval uses standardized versioned JSON (`"format": "dgj-v1"`, `"alg": "ed25519-mldsa65"`, base64url keys and signatures) so future XMPP servers and unified XMPP clients can carry packets directly inside XMPP stanzas without schema rewrites.
