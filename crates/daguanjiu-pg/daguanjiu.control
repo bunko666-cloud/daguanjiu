@@ -1,0 +1,6 @@
+comment = 'Crested Serpent Eagle (daguanjiu) — Pure-Rust Hybrid PQC (Ed25519+ML-DSA-65) Enterprise Identity Trust Chain, CRL Revocation, Anti-Impersonation Directives, M-of-N Multi-Sig Anti-Fraud Approval & BLAKE3 Audit Chain for PostgreSQL 19'
+default_version = '@CARGO_VERSION@'
+module_pathname = '$libdir/daguanjiu'
+relocatable = false
+superuser = true
+trusted = false

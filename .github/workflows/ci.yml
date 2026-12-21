@@ -1,0 +1,31 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+    paths-ignore:
+      - '**.md'
+  pull_request:
+    branches: [main]
+    paths-ignore:
+      - '**.md'
+
+jobs:
+  test-core-and-cli:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+      - name: Test daguanjiu-core and daguanjiu-cli (including TUI TestBackend)
+        env:
+          RUSTFLAGS: "-D warnings"
+        run: cargo test -p daguanjiu-core -p daguanjiu-cli
+      - name: Build release CLI and smoke test
+        env:
+          RUSTFLAGS: "-D warnings"
+        run: |
+          cargo build --release -p daguanjiu-cli
+          ./target/release/daguanjiu info
+          ./target/release/daguanjiu ca-init --org "Seabreeze Holdings" --kid root-ci
+          ./target/release/daguanjiu bench --iterations 50
